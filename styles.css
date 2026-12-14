@@ -264,3 +264,26 @@ body.no3d .stage-name{display:block}
   .stop .stop-years{font-size:9.5px}
   .story{-webkit-line-clamp:3}
 }
+
+/* ---- v15 full responsive polish (PC + mobile) ---- */
+@media (min-width:901px){
+  .rail-left{width:clamp(270px,21vw,340px)}
+  .rail-right{width:clamp(260px,20vw,330px)}
+  .story{font-size:15px}
+}
+@media (max-width:900px){
+  .rail-left{top:56px;max-height:36vh;overflow:hidden}
+  .rail-right{bottom:88px;max-height:31vh}
+  .years{font-size:clamp(30px,9vw,42px)}
+  .lead{font-size:16px}
+  .story{font-size:13px;-webkit-line-clamp:3}
+  .emblem{width:40px;margin-bottom:8px}
+  .emblem img{width:84px !important}
+  .did li{font-size:12.5px}
+  .cases li{margin-bottom:10px}
+  .timeline-wrap{padding-bottom:10px}
+}
+@media (max-height:700px) and (min-width:901px){
+  .years{font-size:44px}.lead{font-size:17px}.story{font-size:13.5px}
+  .rail{max-height:calc(100vh - 190px)}
+}

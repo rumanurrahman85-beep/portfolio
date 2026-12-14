@@ -647,6 +647,7 @@
         colorFrom = shape === "blocks" ? 0 : accentFrom;
         currentShape = shape;
         plate.visible = (shape === "spools" || shape === "blocks" || shape === "globe");
+        plate.scale.setScalar(window.innerWidth < 900 ? 0.78 : 1);
         plateMat.color.set(theme === "dark" ? 0x1e1e24 : 0xffffff);
         mat.size = shape === "bust" ? 0.052 : (mobile ? 0.045 : 0.038);
         setThemeColors(theme);
@@ -669,7 +670,15 @@
       cloud.position.y = w < 900 ? 1.85 : 0.55;
       camera.updateProjectionMatrix();
     }
-    window.addEventListener("resize", resize);
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      resize();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        buildLetters(STOPS[current].stage, STOPS[current].theme);
+        plate.scale.setScalar(window.innerWidth < 900 ? 0.78 : 1);
+      }, 220);
+    });
     resize();
     setThemeColors("dark");
     buildLetters(STOPS[0].stage, "dark");
