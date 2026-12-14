@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Rumanur Rahman — Textile Engineer</title>
+<meta name="description" content="Md Rumanur Rahman — textile engineer working across procurement, quality assurance and operations. Bangladesh to Saarland, Summer 2027. Fiber, fabric, future.">
+<meta property="og:title" content="Md Rumanur Rahman — Textile Engineer">
+<meta property="og:description" content="Procurement · QA · Operations. Fiber, fabric, future.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0a'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial Black,Arial' font-weight='900' fill='%23ff5c00' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <button class="brand mono" id="brandBtn" type="button">MD RUMANUR RAHMAN</button>
+  <nav class="topnav mono" aria-label="External links">
+    <a href="https://github.com/rumanurrahman85-beep" target="_blank" rel="noopener">GitHub</a>
+    <button type="button" id="contactBtn">Contact</button>
+  </nav>
+</header>
+
+<main class="stage" id="stage">
+  <section class="rail rail-left" aria-live="polite">
+    <p class="kicker mono" id="kicker"></p>
+    <h1 class="years" id="years"></h1>
+    <p class="role mono" id="role"></p>
+    <p class="lead" id="lead"></p>
+    <p class="story" id="story"></p>
+    <div class="hero-cta" id="heroCta" hidden>
+      <button class="pill mono" id="startBtn" type="button">Start at 2017 ↓</button>
+      <span class="mono dim">or scroll down</span>
+    </div>
+    <div class="stats" id="stats" hidden></div>
+  </section>
+
+  <div class="stage-name" id="stageName" aria-hidden="true"></div>
+
+  <aside class="rail rail-right" aria-live="polite">
+    <div id="didWrap">
+      <p class="kicker mono">What I did</p>
+      <ul class="did" id="did"></ul>
+    </div>
+    <div id="caseWrap">
+      <p class="kicker mono">Cases</p>
+      <ul class="cases" id="cases"></ul>
+    </div>
+    <div id="contactBox" hidden>
+      <p class="kicker mono">Start a project brief</p>
+      <label class="mono dim" for="briefType">I am writing about</label>
+      <select id="briefType">
+        <option>Research collaboration</option>
+        <option>Quality &amp; supply-chain work</option>
+        <option>An immersive website like this one</option>
+        <option>Design &amp; freelancing</option>
+        <option>Something else</option>
+      </select>
+      <textarea id="briefText" rows="4" placeholder="Tell me about your project or opportunity…"></textarea>
+      <button class="pill mono" id="copyBrief" type="button">Copy my brief</button>
+      <p class="mono dim" id="copyNote">Copies a ready-to-send message for email or Messenger.</p>
+    </div>
+  </aside>
+</main>
+
+<button class="next-link mono" id="nextBtn" type="button"></button>
+
+<footer class="timeline-wrap">
+  <div class="timeline" id="timeline" role="tablist" aria-label="Career timeline"></div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Case details">
+  <div class="drawer-head mono">
+    <span id="drawerMeta"></span>
+    <button type="button" id="drawerClose" class="mono">Close ×</button>
+  </div>
+  <h2 class="drawer-title" id="drawerTitle"></h2>
+  <div class="drawer-visual" id="drawerVisual" aria-hidden="true"></div>
+  <div class="drawer-grid mono">
+    <div><span>Role</span><strong id="drawerRole"></strong></div>
+    <div><span>Year</span><strong id="drawerYear"></strong></div>
+    <div><span>Stack</span><strong id="drawerStack"></strong></div>
+  </div>
+  <p class="drawer-lead" id="drawerLead"></p>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot mono">
+    <span id="drawerFootNote"></span>
+    <button type="button" id="drawerNext" class="mono"></button>
+  </div>
+</aside>
+
+<!-- Full text version for search engines, screen readers and no-JS visitors -->
+<section class="visually-hidden">
+  <h2>Md Rumanur Rahman — career in text</h2>
+  <p>Textile engineer with 3+ years across raw-material procurement, quality assurance, production processes and operational management, grounded in materials science, polymer engineering, chemical wet finishing and experimental textile testing. Admitted to the M.Sc. in Sustainable Materials and Engineering at Saarland University, starting Summer Semester 2027. Key results: 98% ISO conformity sustained, procurement costs reduced 12%, sample-approval lead time cut 20%, thesis pilling grade improved from 3 to 4.</p>
+  <h3>2017–2023 · B.Sc. Textile Engineering (Fabric)</h3>
+  <p>Bangladesh University of Textiles · Textile Engineering College, Begumganj, Noakhali. CGPA 3.36/4.00, 166 credits. Modules: Polymer Science &amp; Engineering, Wet Processing I &amp; II, Technical Textiles, Nonwoven, Textile Testing &amp; Quality Control, Environmental Studies. HSC Science, Notre Dame College, Dhaka, GPA 5.00/5.00. SSC Science, Begumganj Govt. Pilot High School, GPA 5.00/5.00 with government scholarship (BISE Comilla).</p>
+  <h3>2022 · Thesis lab</h3>
+  <p>An investigation on the pilling attitudes of chemically treated PC blended woven fabric without diminishing the physical properties. 65/35 polyester–cotton woven fabric, 105 GSM, treated with nonionic polyelectrolyte, benzoic acid (10 g/L) and silicone softener (10 mL/L). Pilling tested to EN ISO 12945-2, improving from grade 3 toward grade 4 at 50 g/L polyelectrolyte. Physical properties verified: tensile strength (EN ISO 13934-2), Martindale abrasion, crease recovery, vertical wicking and drape.</p>
+  <h3>2023 · Executive, Debonair Padding and Quilting Solutions Ltd., Dhaka</h3>
+  <p>Reduced procurement costs by 12% through supplier negotiations. Digitised sample-approval workflows, cutting lead times by 20%. Sustained 98% ISO conformity through systematic raw-material audits.</p>
+  <h3>2024–now · Operations Manager, Shetu Agro Limited, Noakhali</h3>
+  <p>Operations and resource-efficient material, warehouse and logistics control for a commercial fisheries and agro enterprise — optimising local procurement, packaging-material use and waste reduction, and modernising operations, energy efficiency and documentation in line with sustainable practice.</p>
+  <h3>Skills and credentials</h3>
+  <p>Textile and materials testing (Martindale, tensile), polymer processing, chemical wet finishing, QA and ISO 9001 audits, sustainable materials assessment, raw-material procurement, supplier negotiation, production optimisation, Excel, Word, PowerPoint. Certificates: NSDA graphic design, freelancing, automotive mechanics. Digital Technology for Energy Efficiency (Asian Development Bank Institute, Mar 2026). Fisheries (DYD, Govt. of Bangladesh, Nov 2025, grade A+). IELTS Academic 7.5, CEFR C1. Government merit scholarships (PSC, JSC, SSC). Upazila chess champion. Art exhibition prize, Obscure Artists of Bangladesh, 2019. Languages: Bengali native; English C2 listening/reading, C1 speaking, B2 writing; Hindi basic; German A1 in progress. Also building Nurain Sunnah Store, a premium Saudi dates business.</p>
+  <h3>2027 · Saarland University, Germany</h3>
+  <p>M.Sc. in Sustainable Materials and Engineering at Saarland University (Universität des Saarlandes), starting Summer Semester 2027 — from fabric surface treatment in Bangladesh toward sustainable material concepts and circular-economy processes in Germany.</p>
+  <p>Quality is not an accident. It is engineered.</p>
+</section>
+
+<noscript>
+  <style>.stage,.timeline-wrap,.next-link,.topbar{display:none}.visually-hidden{position:static;width:auto;height:auto;overflow:visible;clip:auto;padding:2rem;max-width:44rem;margin:auto}</style>
+</noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
