@@ -564,6 +564,11 @@
       rimPts.push(new THREE.Vector3(Math.cos(ra) * 4.18, -1.66, Math.sin(ra) * 1.61));
     }
     var rim = lineLoop(rimPts); scene.add(rim);
+    /* contrast plate so logo models read on both black and paper stops */
+    var plateMat = new THREE.MeshBasicMaterial({ color: 0x111110, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+    var plate = new THREE.Mesh(new THREE.CircleGeometry(2.45, 64), plateMat);
+    plate.position.set(0, 0.75, -0.55); plate.visible = false; scene.add(plate);
+    var currentShape = "bust";
 
 
     /* extruded lettering on an arc around the plinth front */
@@ -640,6 +645,10 @@
         accentFrom = shape === "spools" ? Math.floor(N * 0.62) : ACCENT_FROM;
         accentRGB = shape === "spools" ? [0.92, 0.08, 0.12] : (shape === "blocks" ? [0.1, 0.72, 0.28] : [1, 0.36, 0]);
         colorFrom = shape === "blocks" ? 0 : accentFrom;
+        currentShape = shape;
+        plate.visible = (shape === "spools" || shape === "blocks" || shape === "globe");
+        plateMat.color.set(theme === "dark" ? 0x1e1e24 : 0xffffff);
+        mat.size = shape === "bust" ? 0.052 : (mobile ? 0.045 : 0.038);
         setThemeColors(theme);
         buildLetters(stage || "", theme);
       },
@@ -673,14 +682,23 @@
       var t = Math.min(1, (now - morphStart) / (reduced ? 1 : MORPH_MS));
       var e = ease(t), burst = Math.sin(e * Math.PI) * 0.55;
       var arr = geo.attributes.position.array;
+      var waveT = now / 1000;
       for (var i = 0; i < N * 3; i++) {
         arr[i] = from[i] + (to[i] - from[i]) * e + scatter[i] * burst;
+      }
+      if (currentShape === "bust" && t >= 1) {
+        for (var j = 0; j < N; j++) {
+          var bx = arr[j * 3], by = arr[j * 3 + 1];
+          arr[j * 3 + 2] += Math.sin(bx * 1.9 + waveT * 2.6) * 0.13 + Math.cos(by * 1.4 + waveT * 1.9) * 0.07;
+        }
       }
       geo.attributes.position.needsUpdate = true;
       var idle = (now - startTime) / 1000;
       var sp = Math.min(1, (now - spinStart) / 1600);
       var spinAngle = spinDir * Math.PI * 2 * ease(sp);
-      cloud.rotation.y = Math.sin(idle * 0.32) * 0.38 + spinAngle + mouseX * 0.1;
+      var sway = (currentShape === "spools" || currentShape === "blocks" || currentShape === "globe") ? 0.16 : 0.38;
+      cloud.rotation.y = Math.sin(idle * 0.32) * sway + spinAngle + mouseX * 0.1;
+      plate.rotation.y = cloud.rotation.y * 0.85;
       lettersGroup.rotation.y = Math.sin(idle * 0.35) * 0.14 + spinAngle;
       cloud.rotation.x = mouseY * 0.05;
       cloud.position.y = (window.innerWidth < 900 ? 1.85 : 0.55) + Math.sin(idle * 0.7) * 0.05;
