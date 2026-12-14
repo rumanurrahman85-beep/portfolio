@@ -287,3 +287,24 @@ body.no3d .stage-name{display:block}
   .years{font-size:44px}.lead{font-size:17px}.story{font-size:13.5px}
   .rail{max-height:calc(100vh - 190px)}
 }
+
+/* ---- v17 mobile fix from real device screenshot ---- */
+@media (max-width:900px){
+  .rail{transform:none !important}
+  .rail-left{width:auto !important;top:64px;left:18px;right:18px;max-height:34vh}
+  .rail-right{
+    width:auto !important;left:18px;right:18px;bottom:84px;max-height:30vh;
+    background:transparent !important;border:0 !important;
+    backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    padding:0 !important;border-radius:0;
+  }
+  .kicker{font-size:10.5px}
+  .years{font-size:38px}
+  .lead{font-size:19px}
+  .story{font-size:14px;-webkit-line-clamp:3}
+  .stats{gap:10px}
+  .stat b{font-size:21px}
+  .stop .stop-name{display:none}
+  .stop .stop-years{font-size:10px}
+  .emblem img{filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+}
