@@ -220,3 +220,47 @@ body.no3d .stage-name{display:block}
 
 .emblem{height:auto;min-height:74px}
 .emblem img{display:block}
+
+/* ---- v13 mobile optimisation ---- */
+@media (max-width:900px){
+  .topbar{padding:14px 16px}
+  .brand{font-size:11px;letter-spacing:.1em;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topnav{gap:18px}
+  .rail-left{top:60px;left:16px;right:16px}
+  .kicker{margin-bottom:8px;font-size:11px}
+  .years{font-size:clamp(32px,9.5vw,44px)}
+  .role{margin:8px 0 10px;font-size:11px}
+  .lead{font-size:16.5px;margin-bottom:8px}
+  .story{font-size:13.5px;line-height:1.45;-webkit-line-clamp:4}
+  .hero-cta{margin-top:14px;gap:12px}
+  .pill{padding:9px 16px}
+  .rail-right{
+    left:16px;right:16px;bottom:96px;max-height:36vh;overflow-y:auto;
+    padding:12px 14px;border-radius:14px;
+    background:color-mix(in srgb,var(--bg) 72%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+  }
+  .emblem{display:block;width:46px;min-height:0;margin-bottom:10px}
+  .emblem img{width:92px !important}
+  .stats{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px}
+  .stat b{font-size:19px}
+  .stat span{font-size:9.5px}
+  .did{margin-bottom:14px}
+  .did li{font-size:13px;padding:3px 0 3px 15px}
+  .case-link{font-size:14px}
+  .next-link{display:none}
+  .timeline-wrap{padding:0 10px 12px;overflow:visible}
+  .timeline{min-width:0}
+  .stop{padding:10px 2px 0 0}
+  .stop .stop-years{font-size:8.5px;letter-spacing:0}
+  .stop .stop-name{font-size:9.5px}
+  .drawer{width:100vw;padding:20px 18px 28px}
+  .drawer-grid{grid-template-columns:1fr 1fr}
+  #contactBox textarea{rows:3}
+}
+@media (max-width:420px){
+  .stop .stop-name{display:none}
+  .stop .stop-years{font-size:9.5px}
+  .story{-webkit-line-clamp:3}
+}

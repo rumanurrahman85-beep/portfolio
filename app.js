@@ -52,14 +52,6 @@
         "Operations, energy efficiency and documentation modernised in line with sustainable practice — the same obsession with sourcing and quality, applied to a different material."
       ]
     },
-    nurain: {
-      title: "Nurain Sunnah Store", year: "Now", role: "Founder",
-      stack: "Sourcing · branding · e-commerce", visual: "Nurain<em>.</em>",
-      lead: "My premium Saudi dates business — run with the same obsession over sourcing and quality that runs through everything else.",
-      body: [
-        "Graphic design (NSDA certified), branding and freelancing skills put to work on my own shelf: product, packaging and presentation held to factory-floor standards."
-      ]
-    },
     saarland: {
       title: "Noakhali → Saarland", year: "2027", role: "M.Sc. candidate",
       stack: "Sustainable materials · circular economy", visual: "2027<em>→</em>",
@@ -137,7 +129,7 @@
       theme: "dark", shape: "blocks",
       did: ["Material, warehouse & logistics control", "Local procurement optimisation",
             "Packaging use & waste reduction", "Energy efficiency & documentation"],
-      cases: [["shetu", "operations, modernised"], ["nurain", "my own store, on the side"]]
+      cases: [["shetu", "operations, modernised"]]
     },
     {
       id: "skills", years: "Core", name: "Skills", stage: "One Core",
@@ -596,7 +588,7 @@
       var lastWordStart = text.length - words[words.length - 1].length;
       var widths = chars.map(function (ch) { return ch === " " ? 0.42 : (ch === "I" ? 0.34 : 0.66); });
       var total = widths.reduce(function (a, b) { return a + b; }, 0);
-      var scale = Math.min(1, 7.6 / total);
+      var scale = Math.min(1, 7.6 / total) * (window.innerWidth < 900 ? 0.68 : 1);
       var R = 4.35, cursor = -total * scale / 2;
       chars.forEach(function (ch, idx) {
         var w = widths[idx] * scale;
@@ -664,8 +656,8 @@
       var w = window.innerWidth, h = window.innerHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      camera.position.z = w < 900 ? 14.5 : 10.5;
-      cloud.position.y = w < 900 ? 1.5 : 0.55;
+      camera.position.z = w < 900 ? 15.5 : 10.5;
+      cloud.position.y = w < 900 ? 1.85 : 0.55;
       camera.updateProjectionMatrix();
     }
     window.addEventListener("resize", resize);
@@ -691,7 +683,7 @@
       cloud.rotation.y = Math.sin(idle * 0.32) * 0.38 + spinAngle + mouseX * 0.1;
       lettersGroup.rotation.y = Math.sin(idle * 0.35) * 0.14 + spinAngle;
       cloud.rotation.x = mouseY * 0.05;
-      cloud.position.y = (window.innerWidth < 900 ? 1.5 : 0.55) + Math.sin(idle * 0.7) * 0.05;
+      cloud.position.y = (window.innerWidth < 900 ? 1.85 : 0.55) + Math.sin(idle * 0.7) * 0.05;
       renderer.render(scene, camera);
     })(performance.now());
   })(); } catch (err) { document.body.classList.add("no3d"); }
