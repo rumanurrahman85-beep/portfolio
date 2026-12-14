@@ -402,28 +402,66 @@
         if (name === "bust") {
           var bp = BUST_PTS, bn = bp.length / 4;
           var bi = Math.floor((i / N) * bn) % bn;
-          x = bp[bi * 4] / 100 + rr(-0.012, 0.012);
-          y = bp[bi * 4 + 1] / 100 + rr(-0.012, 0.012);
-          z = bp[bi * 4 + 2] / 100 + rr(-0.05, 0.05);
-          shadeArr[i] = bp[bi * 4 + 3] / 100;
-          if (i >= accentFrom) shadeArr[i] = 0.9;
+          var px = bp[bi * 4] / 100, py = bp[bi * 4 + 1] / 100, psh = bp[bi * 4 + 3] / 100;
+          /* depth relief: face ellipsoid protrudes, nose most, suit flat */
+          var fx2 = (px / 0.95) * (px / 0.95) + ((py - 1.25) / 1.3) * ((py - 1.25) / 1.3);
+          var depth = fx2 < 1 ? 0.95 * Math.sqrt(1 - fx2) : (py > 0.1 ? 0.3 : 0.1);
+          var nose = Math.exp(-(px * px) / 0.02 - ((py - 1.32) * (py - 1.32)) / 0.05) * 0.38;
+          if (i % 10 >= 7) { /* back / side shell so rotation holds up */
+            x = px * 0.94 + rr(-0.02, 0.02); y = py + rr(-0.02, 0.02);
+            z = -depth * 0.85 + rr(-0.04, 0.04); shadeArr[i] = psh * 0.55;
+          } else {
+            x = px + rr(-0.012, 0.012); y = py + rr(-0.012, 0.012);
+            z = depth + nose + rr(-0.03, 0.03); shadeArr[i] = psh;
+          }
         } else if (name === "books") {
-          var book = Math.floor(rnd() * 3), bw = 2.5 - book * 0.45, by = -0.75 + book * 0.62;
-          var face = rnd();
-          if (face < 0.55) { x = rr(-bw / 2, bw / 2); y = by + rr(-0.26, 0.26); z = 0.85; }
-          else if (face < 0.8) { x = rr(-bw / 2, bw / 2); y = by + 0.26; z = rr(-0.85, 0.85); }
-          else { x = (rnd() < 0.5 ? -1 : 1) * bw / 2; y = by + rr(-0.26, 0.26); z = rr(-0.85, 0.85); }
-          if (t > 0.9) { /* mortarboard diamond on top */
-            x = rr(-1.15, 1.15); z = rr(-1.15, 1.15);
-            if (Math.abs(x) + Math.abs(z) > 1.35) { x *= 0.55; z *= 0.55; }
-            y = 1.45 + rr(-0.03, 0.03);
+          if (t < 0.62) { /* woven cloth: warp + weft dot threads */
+            var warp = rnd() < 0.5;
+            if (warp) { x = -2.3 + Math.floor(rnd() * 26) * 0.16; y = rr(-1.15, 1.85); }
+            else { y = -1.15 + Math.floor(rnd() * 20) * 0.16; x = rr(-2.3, 1.7); }
+            z = Math.sin(x * 9) * Math.cos(y * 9) * 0.09 + Math.sin(x * 0.9) * 0.14;
+            shadeArr[i] = 0.75 + ((Math.round(x * 6) + Math.round(y * 6)) % 2) * 0.25;
+          } else if (t < 0.93) { /* yarns pulling out of the cloth edge */
+            var yarn = Math.floor(rnd() * 9), u6 = rnd();
+            var y0 = -1.0 + yarn * 0.34;
+            x = 1.7 + u6 * 1.7;
+            y = y0 + Math.sin(u6 * 7 + yarn * 1.7) * 0.24 * u6 - u6 * u6 * 0.35;
+            z = Math.cos(u6 * 6 + yarn) * 0.22 * u6;
+            shadeArr[i] = 0.95;
+          } else { /* loose fiber ends, accent */
+            var u7 = rnd(); x = 3.1 + u7 * 0.5; y = rr(-1.5, 1.6); z = rr(-0.3, 0.3);
           }
         } else if (name === "fabric") {
-          var layer = Math.floor(rnd() * 3);
-          x = rr(-2.5, 2.5); z = rr(-1.25, 1.25);
-          y = -0.55 + layer * 0.62 + Math.sin(x * 1.7 + layer) * 0.16 + Math.cos(z * 2.4) * 0.08;
-          if (i >= accentFrom) { /* pills rising off the top layer */
-            x = rr(-2.4, 2.4); z = rr(-1.15, 1.15); y = rr(0.85, 1.9);
+          if (t < 0.52) { /* three test tubes */
+            var tube = Math.floor(rnd() * 3), tx = (tube - 1) * 1.45;
+            var part2 = rnd();
+            if (part2 < 0.55) { /* glass wall */
+              var ta = rnd() * Math.PI * 2;
+              x = tx + Math.cos(ta) * 0.42; z = Math.sin(ta) * 0.42; y = rr(-0.75, 1.55);
+              shadeArr[i] = 0.85;
+            } else if (part2 < 0.8) { /* rounded bottom + rim */
+              var ta2 = rnd() * Math.PI * 2;
+              if (rnd() < 0.5) { x = tx + Math.cos(ta2) * 0.46; z = Math.sin(ta2) * 0.46; y = 1.58; }
+              else { var tb = Math.acos(rr(0, 1)); x = tx + Math.sin(tb) * Math.cos(ta2) * 0.42; z = Math.sin(tb) * Math.sin(ta2) * 0.42; y = -0.75 - Math.cos(tb) * 0.4; }
+              shadeArr[i] = 0.9;
+            } else { /* liquid inside */
+              var la = rnd() * Math.PI * 2, lr = Math.sqrt(rnd()) * 0.34;
+              x = tx + Math.cos(la) * lr; z = Math.sin(la) * lr; y = rr(-1.0, 0.15 + tube * 0.28);
+              shadeArr[i] = 0.55;
+            }
+          } else if (t < 0.86) { /* erlenmeyer flask, center front */
+            var fp = rnd();
+            if (fp < 0.4) { /* neck */
+              var fa = rnd() * Math.PI * 2;
+              x = Math.cos(fa) * 0.3; z = 0.55 + Math.sin(fa) * 0.3; y = rr(1.15, 2.05); shadeArr[i] = 0.9;
+            } else { /* cone body */
+              var fy = rr(-1.25, 1.15), fr = 0.3 + (1.15 - fy) * 0.42;
+              var fa2 = rnd() * Math.PI * 2;
+              x = Math.cos(fa2) * fr; z = 0.55 + Math.sin(fa2) * fr; y = fy;
+              shadeArr[i] = fy < -0.35 ? 0.6 : 0.88; /* liquid level */
+            }
+          } else { /* bubbles rising, accent */
+            x = rr(-1.7, 1.7); y = rr(1.7, 2.6); z = rr(-0.4, 0.9);
           }
         } else if (name === "spools") {
           if (i >= accentFrom) { /* red dotted ring */
