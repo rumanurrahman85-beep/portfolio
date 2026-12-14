@@ -363,7 +363,7 @@
   });
 
   /* ---------------- 3D particle stage ---------------- */
-  (function initScene() {
+  try { (function initScene() {
     if (typeof THREE === "undefined") { document.body.classList.add("no3d"); return; }
     var canvas = $("scene");
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -375,6 +375,7 @@
     var mobile = window.innerWidth < 900;
     var N = mobile ? 4200 : 9000;
     var ACCENT_FROM = Math.floor(N * 0.93);
+    var shadeArr = new Float32Array(N).fill(0.9);
 
     /* seeded rng so shapes are stable */
     var seed = 1234567;
@@ -503,7 +504,6 @@
     var geo = new THREE.BufferGeometry();
     var positions = shapePoints("bust");
     var colors = new Float32Array(N * 3);
-    var shadeArr = new Float32Array(N).fill(0.9);
     geo.setAttribute("position", new THREE.BufferAttribute(positions.slice(), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     var mat = new THREE.PointsMaterial({
@@ -666,7 +666,7 @@
       cloud.position.y = (window.innerWidth < 900 ? 1.5 : 0.55) + Math.sin(idle * 0.7) * 0.05;
       renderer.render(scene, camera);
     })(performance.now());
-  })();
+  })(); } catch (err) { document.body.classList.add("no3d"); }
 
   render(0);
 })();
