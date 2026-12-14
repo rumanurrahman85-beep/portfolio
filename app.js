@@ -11,7 +11,7 @@
       stack: "EN ISO 12945-2 · Martindale · wet finishing", visual: "3 → <em>4</em>",
       lead: "Surface treated, strength kept: chemically treated PC blended woven fabric, without diminishing its physical properties.",
       body: [
-        "65/35 polyester–cotton woven fabric at 105 GSM, treated with nonionic polyelectrolyte, benzoic acid (10 g/L) and silicone softener (10 mL/L).",
+        "65/35 polyester–cotton woven fabric at 105 GSM, treated with nonionic polyelectrolyte at 40–90 g/L, benzoic acid (10 g/L) and silicone softener (10 mL/L).",
         "At 40 g/L polyelectrolyte the fabric pills readily — grade 3 on EN ISO 12945-2. Raise the concentration toward 50 g/L and the fuzz clears, lifting the grade toward 4.",
         "Every gain was checked against the properties that matter: tensile strength (EN ISO 13934-2), Martindale abrasion, crease recovery, vertical wicking and drape."
       ]
@@ -21,8 +21,8 @@
       stack: "Polymer science · wet processing · technical textiles", visual: "3.36<em>/4</em>",
       lead: "166 credits at Bangladesh University of Textiles — Textile Engineering College, Begumganj, Noakhali.",
       body: [
-        "Modules included Polymer Science & Engineering, Wet Processing I & II, Technical Textiles, Nonwoven, Textile Testing & Quality Control and Environmental Studies.",
-        "Before that: HSC Science at Notre Dame College, Dhaka (GPA 5.00/5.00) and SSC Science at Begumganj Govt. Pilot High School (GPA 5.00/5.00, government scholarship, BISE Comilla)."
+        "Modules included Mathematics, Statistics, Physics, Textile Physics, Chemistry, Polymer Science & Engineering, Engineering Materials, Natural & Chemical Fibers, Wet Processing I & II, Technical Textiles, Nonwoven, Textile Testing & Quality Control and Environmental Studies. Coursework finished in 2022; examinations were delayed by COVID-19, official certificate dated 14 Mar 2023.",
+        "Before that: HSC Science at Notre Dame College, Dhaka, 2014–2016 (GPA 5.00/5.00; Physics, Chemistry, Higher Mathematics, Biology, English, ICT) and SSC Science at Begumganj Govt. Pilot High School, 2012–2014 (GPA 5.00/5.00, government scholarship, BISE Comilla)."
       ]
     },
     procurement: {
@@ -76,12 +76,14 @@
       body: [
         "<ul><li>Digital Technology for Energy Efficiency — Asian Development Bank Institute, Mar 2026</li>" +
         "<li>Fisheries — DYD, Govt. of Bangladesh, Nov 2025, grade A+</li>" +
-        "<li>IELTS Academic 7.5 · CEFR C1</li>" +
+        "<li>IELTS Academic 7.5 · CEFR C1 (Listening 8.5 · Reading 8.5 · Writing 6.5 · Speaking 7.0)</li>" +
         "<li>NSDA graphic design · freelancing · automotive mechanics</li>" +
         "<li>Government merit scholarships — PSC, JSC, SSC</li>" +
         "<li>Upazila chess champion (higher-secondary level)</li>" +
-        "<li>Art exhibition prize — Obscure Artists of Bangladesh, 2019</li></ul>",
-        "Languages: Bengali native; English C2 listening/reading, C1 speaking, B2 writing; Hindi basic; German A1 in progress."
+        "<li>Art exhibition prize — Obscure Artists of Bangladesh, 2019</li>" +
+        "<li>Executive Member, Science Club · Secretary, Art & Photography Society (TEC Noakhali)</li>" +
+        "<li>Seminar: Transfer Printing & All-Over Printing, Noakhali</li></ul>",
+        "Languages: Bengali native; English C2 listening/reading, C1 speaking, B2 writing; Hindi B1 listening, A2 conversation, A1 reading/writing; German A1 self-study in progress."
       ]
     }
   };
