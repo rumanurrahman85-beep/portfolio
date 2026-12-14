@@ -168,13 +168,26 @@
     }
   ];
 
+
+  /* section emblems — drawn marks per stop (monogram / trade-style badges) */
+  var EMBLEMS = {
+    intro: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="36" r="20"/><path d="M14 92c4-20 18-30 36-30s32 10 36 30"/><circle class="acc-fill" cx="50" cy="36" r="4"/></svg>',
+    degree: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 22 96 40 50 58 4 40Z"/><path d="M24 50v22c0 8 52 8 52 0V50"/><path class="acc" d="M96 40v26"/></svg>',
+    thesis: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M42 8h16M46 8v26L24 82a8 8 0 0 0 7 12h38a8 8 0 0 0 7-12L54 34V8"/><path class="acc" d="M33 64h34"/><circle class="acc-fill" cx="46" cy="76" r="3.5"/><circle class="acc-fill" cx="58" cy="84" r="2.5"/></svg>',
+    debonair: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="10" width="80" height="80"/><path d="M10 50 50 10l40 40-40 40Z"/><path d="M30 30l40 40M70 30L30 70"/><text x="50" y="60" text-anchor="middle" font-family="Anton,sans-serif" font-size="30" fill="currentColor" stroke="none">D</text></svg>',
+    shetu: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 52c16-20 38-28 58-20l22-16-6 36 6 36-22-16C46 80 24 72 8 52Z"/><circle class="acc-fill" cx="30" cy="46" r="4"/><path class="acc" d="M14 88c10-6 20-6 30 0s20 6 30 0"/></svg>',
+    skills: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="13"/><ellipse cx="50" cy="50" rx="44" ry="17"/><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)"/><circle class="acc-fill" cx="88" cy="34" r="5"/></svg>',
+    saarland: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 6 86 18v34c0 24-16 36-36 42C30 88 14 76 14 52V18Z"/><text x="50" y="52" text-anchor="middle" font-family="Anton,sans-serif" font-size="24" fill="currentColor" stroke="none">UdS</text><path class="acc" d="M28 66h44"/></svg>',
+    contact: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="24" width="84" height="54"/><path d="m8 28 42 32 42-32"/><circle class="acc-fill" cx="84" cy="18" r="7"/></svg>'
+  };
+
   /* ---------------- dom ---------------- */
   function $(id) { return document.getElementById(id); }
   var els = {
     kicker: $("kicker"), years: $("years"), role: $("role"), lead: $("lead"), story: $("story"),
     did: $("did"), cases: $("cases"), didWrap: $("didWrap"), caseWrap: $("caseWrap"),
     heroCta: $("heroCta"), stats: $("stats"), contactBox: $("contactBox"),
-    stageName: $("stageName"), nextBtn: $("nextBtn"), timeline: $("timeline")
+    stageName: $("stageName"), emblem: $("emblem"), nextBtn: $("nextBtn"), timeline: $("timeline")
   };
 
   var current = 0, traveling = false, caseOrder = [], openCaseId = null;
@@ -219,6 +232,7 @@
     els.story.textContent = s.story;
     els.stageName.innerHTML = s.stage.replace(/(\S+)$/, '<span class="accent">$1</span>');
     els.heroCta.hidden = !s.hero;
+    els.emblem.innerHTML = EMBLEMS[s.id] || "";
     els.stats.hidden = !s.stats;
     if (s.stats) {
       els.stats.innerHTML = s.stats.map(function (st) {
@@ -248,7 +262,7 @@
     } else {
       els.nextBtn.style.visibility = "hidden";
     }
-    if (window.__scene) window.__scene.morphTo(s.shape, s.theme);
+    if (window.__scene) window.__scene.morphTo(s.shape, s.theme, s.stage);
   }
 
   function goTo(i) {
@@ -256,10 +270,13 @@
     if (i === current || traveling) return;
     traveling = true;
     document.body.classList.add("traveling");
+    var wipe = $("dotWipe");
+    wipe.classList.remove("run"); void wipe.offsetWidth; wipe.classList.add("run");
+    if (window.__scene) window.__scene.spin(i > current ? 1 : -1);
     setTimeout(function () {
       current = i; render(i);
       document.body.classList.remove("traveling");
-      setTimeout(function () { traveling = false; }, 650);
+      setTimeout(function () { traveling = false; }, 1050);
     }, 320);
   }
 
@@ -347,7 +364,7 @@
 
   /* ---------------- 3D particle stage ---------------- */
   (function initScene() {
-    if (typeof THREE === "undefined") return;
+    if (typeof THREE === "undefined") { document.body.classList.add("no3d"); return; }
     var canvas = $("scene");
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -366,18 +383,38 @@
 
     function shapePoints(name) {
       var pts = new Float32Array(N * 3);
+      for (var q = 0; q < N; q++) shadeArr[q] = 0.92;
       function put(i, x, y, z) { pts[i * 3] = x; pts[i * 3 + 1] = y; pts[i * 3 + 2] = z; }
       for (var i = 0; i < N; i++) {
         var t = i / N, a, b, r, x, y, z;
         if (name === "bust") {
-          if (t < 0.42) { /* head */
-            a = rnd() * Math.PI * 2; b = Math.acos(rr(-1, 1));
-            x = Math.sin(b) * Math.cos(a) * 0.78; y = 1.55 + Math.cos(b) * 0.95; z = Math.sin(b) * Math.sin(a) * 0.82;
-          } else if (t < 0.5) { /* neck */
-            a = rnd() * Math.PI * 2; x = Math.cos(a) * 0.34; y = rr(0.35, 0.85); z = Math.sin(a) * 0.34;
-          } else { /* shoulders */
-            a = rnd() * Math.PI * 2; b = Math.acos(rr(0.05, 1));
-            x = Math.sin(b) * Math.cos(a) * 1.85; y = 0.55 - Math.abs(Math.cos(b)) * 1.15; z = Math.sin(b) * Math.sin(a) * 0.95;
+          if (t < 0.46) { /* head with face */
+            var part = rnd();
+            if (part < 0.06) { /* eyes + brows */
+              var es = rnd() < 0.5 ? -1 : 1;
+              x = es * 0.27 + rr(-0.09, 0.09); y = (rnd() < 0.3 ? 1.82 : 1.68) + rr(-0.035, 0.035); z = 0.74;
+              shadeArr[i] = 0.25;
+            } else if (part < 0.1) { /* nose ridge + mouth */
+              if (rnd() < 0.6) { x = rr(-0.05, 0.05); y = rr(1.32, 1.62); z = 0.84 - Math.abs(y - 1.45) * 0.25; }
+              else { x = rr(-0.16, 0.16); y = 1.14 + rr(-0.03, 0.03); z = 0.72; shadeArr[i] = 0.4; }
+            } else if (part < 0.14) { /* ears */
+              var ear = rnd() < 0.5 ? -1 : 1;
+              x = ear * 0.74; y = rr(1.42, 1.72); z = rr(-0.08, 0.12);
+            } else {
+              a = rnd() * Math.PI * 2; b = Math.acos(rr(-1, 1));
+              x = Math.sin(b) * Math.cos(a) * 0.72; y = 1.52 + Math.cos(b) * 0.94; z = Math.sin(b) * Math.sin(a) * 0.78;
+              if (y > 1.92 || z < -0.18) shadeArr[i] = 0.32; /* hair */
+              else if (z > 0.35) shadeArr[i] = 1.0; /* face lit */
+              if (y < 1.05) { x *= 0.82; } /* jaw taper */
+            }
+          } else if (t < 0.52) { /* neck */
+            a = rnd() * Math.PI * 2; x = Math.cos(a) * 0.3; y = rr(0.42, 0.82); z = Math.sin(a) * 0.3;
+          } else { /* torso / striped shirt */
+            var v = rnd(); y = 0.55 - v * 1.55;
+            var halfW = 0.85 + v * 1.05;
+            x = rr(-halfW, halfW);
+            z = (rnd() < 0.72 ? 1 : -1) * (0.52 - Math.abs(x) / halfW * 0.3) + rr(-0.05, 0.05);
+            shadeArr[i] = (Math.floor((y + 1) * 5) % 2 === 0) ? 0.95 : 0.45; /* shirt stripes */
           }
         } else if (name === "books") {
           var book = Math.floor(rnd() * 3), bw = 2.5 - book * 0.45, by = -0.75 + book * 0.62;
@@ -398,6 +435,12 @@
             x = rr(-2.4, 2.4); z = rr(-1.15, 1.15); y = rr(0.85, 1.9);
           }
         } else if (name === "spools") {
+          if (t < 0.42) { /* quilted diamond pad behind */
+            x = rr(-2.6, 2.6); y = rr(-0.7, 2.1); z = -0.85;
+            var dia = Math.abs(((x + y) % 0.9 + 0.9) % 0.9 - 0.45) + Math.abs(((x - y) % 0.9 + 0.9) % 0.9 - 0.45);
+            if (dia > 0.16) { x = Math.round(x / 0.45) * 0.45; }
+            shadeArr[i] = 0.55;
+          } else {
           var spool = Math.floor(rnd() * 3), sx = (spool - 1) * 1.55;
           a = rnd() * Math.PI * 2;
           var part = rnd();
@@ -407,13 +450,22 @@
           if (i >= ACCENT_FROM) { /* loose thread */
             var u = rnd(); x = rr(-2.3, 2.3); y = 1.65 + Math.sin(u * 9) * 0.22; z = rr(-0.3, 0.3);
           }
+          }
         } else if (name === "blocks") {
-          var col = Math.floor(rnd() * 5), row = Math.floor(rnd() * 3), dep = Math.floor(rnd() * 2);
-          var cx = (col - 2) * 1.02, cy = -0.85 + row * 0.92, cz = (dep - 0.5) * 1.05;
-          var f2 = rnd();
-          if (f2 < 0.5) { x = cx + rr(-0.44, 0.44); y = cy + rr(-0.4, 0.4); z = cz + 0.46; }
-          else if (f2 < 0.78) { x = cx + rr(-0.44, 0.44); y = cy + 0.4; z = cz + rr(-0.46, 0.46); }
-          else { x = cx + (rnd() < 0.5 ? -0.44 : 0.44); y = cy + rr(-0.4, 0.4); z = cz + rr(-0.46, 0.46); }
+          if (t < 0.68) { /* fish body */
+            var u4 = rnd(), fx = -2.2 + u4 * 3.6;
+            var prof = Math.sin(Math.min(1, u4 * 1.15) * Math.PI) * 0.95;
+            a = rnd() * Math.PI * 2;
+            x = fx; y = 0.75 + Math.cos(a) * prof; z = Math.sin(a) * prof * 0.42;
+            if (u4 < 0.08 && rnd() < 0.5) { x = -1.85; y = 1.05; z = 0.42; shadeArr[i] = 0.2; } /* eye */
+            shadeArr[i] = Math.min(shadeArr[i], 0.65 + prof * 0.35);
+          } else if (t < 0.86) { /* tail */
+            var u5 = rnd(); x = 1.4 + u5 * 1.25;
+            y = 0.75 + (rnd() < 0.5 ? -1 : 1) * u5 * 0.95 + rr(-0.12, 0.12); z = rr(-0.08, 0.08);
+          } else { /* waves */
+            x = rr(-2.7, 2.7); y = -0.85 + Math.sin(x * 2.2) * 0.14 + rr(-0.05, 0.05); z = rr(-0.5, 0.5);
+            shadeArr[i] = 0.6;
+          }
         } else if (name === "orbit") {
           if (t < 0.34) {
             a = rnd() * Math.PI * 2; b = Math.acos(rr(-1, 1));
@@ -451,6 +503,7 @@
     var geo = new THREE.BufferGeometry();
     var positions = shapePoints("bust");
     var colors = new Float32Array(N * 3);
+    var shadeArr = new Float32Array(N).fill(0.9);
     geo.setAttribute("position", new THREE.BufferAttribute(positions.slice(), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     var mat = new THREE.PointsMaterial({
@@ -496,12 +549,61 @@
     }
     var rim = lineLoop(rimPts); scene.add(rim);
 
+
+    /* extruded lettering on an arc around the plinth front */
+    var lettersGroup = new THREE.Group(); scene.add(lettersGroup);
+    var spinStart = -1e9, spinDir = 1, spinPrev = 0, cloudAngle = 0;
+    function letterTexture(ch, color) {
+      var cv = document.createElement("canvas"); cv.width = 256; cv.height = 320;
+      var ctx = cv.getContext("2d");
+      ctx.font = "400 250px Anton, 'Arial Black', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = color; ctx.fillText(ch, 128, 168);
+      var tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4; return tex;
+    }
+    function buildLetters(text, theme) {
+      while (lettersGroup.children.length) {
+        var old = lettersGroup.children.pop();
+        if (old.material.map) old.material.map.dispose();
+        old.material.dispose(); old.geometry.dispose();
+      }
+      var words = text.toUpperCase().split(" ");
+      var chars = text.toUpperCase().split("");
+      var lastWordStart = text.length - words[words.length - 1].length;
+      var widths = chars.map(function (ch) { return ch === " " ? 0.42 : (ch === "I" ? 0.34 : 0.66); });
+      var total = widths.reduce(function (a, b) { return a + b; }, 0);
+      var scale = Math.min(1, 7.6 / total);
+      var R = 4.35, cursor = -total * scale / 2;
+      chars.forEach(function (ch, idx) {
+        var w = widths[idx] * scale;
+        if (ch !== " ") {
+          var ang = (cursor + w / 2) / R;
+          var accent = idx >= lastWordStart;
+          var col = accent ? "#ff5c00" : (theme === "dark" ? "#f2f0eb" : "#161614");
+          for (var layer = 0; layer < 3; layer++) {
+            var m = new THREE.Mesh(
+              new THREE.PlaneGeometry(w * 1.55, 1.12),
+              new THREE.MeshBasicMaterial({
+                map: letterTexture(ch, layer === 0 ? col : (theme === "dark" ? "#55534f" : "#a9a49a")),
+                transparent: true, depthWrite: false
+              })
+            );
+            var rr2 = R - layer * 0.055;
+            m.position.set(Math.sin(ang) * rr2, -1.08 - layer * 0.012, Math.cos(ang) * rr2 - 2.72);
+            m.rotation.y = ang;
+            lettersGroup.add(m);
+          }
+        }
+        cursor += w;
+      });
+    }
+
     function setThemeColors(theme) {
       var neutral = theme === "dark" ? [0.93, 0.92, 0.89] : [0.1, 0.1, 0.1];
       var accent = [1, 0.36, 0];
       for (var i = 0; i < N; i++) {
         var c = i >= ACCENT_FROM ? accent : neutral;
-        var shade = 0.72 + ((i * 37) % 100) / 100 * 0.28;
+        var shade = shadeArr[i] * (0.82 + ((i * 37) % 100) / 100 * 0.18);
         colors[i * 3] = c[0] * shade; colors[i * 3 + 1] = c[1] * shade; colors[i * 3 + 2] = c[2] * shade;
       }
       geo.attributes.color.needsUpdate = true;
@@ -513,12 +615,14 @@
     var from = positions.slice(), to = positions.slice(), morphStart = 0, MORPH_MS = 1500;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.__scene = {
-      morphTo: function (shape, theme) {
+      morphTo: function (shape, theme, stage) {
         from = geo.attributes.position.array.slice();
         seed = 987654; to = shapePoints(shape);
         morphStart = performance.now();
         setThemeColors(theme);
-      }
+        buildLetters(stage || "", theme);
+      },
+      spin: function (dir) { spinDir = dir; spinStart = performance.now(); spinPrev = 0; }
     };
 
     var mouseX = 0, mouseY = 0;
@@ -538,6 +642,8 @@
     window.addEventListener("resize", resize);
     resize();
     setThemeColors("dark");
+    buildLetters(STOPS[0].stage, "dark");
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ buildLetters(STOPS[current].stage, STOPS[current].theme); });
 
     function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     var startTime = performance.now();
@@ -551,7 +657,11 @@
       }
       geo.attributes.position.needsUpdate = true;
       var idle = (now - startTime) / 1000;
-      cloud.rotation.y = Math.sin(idle * 0.16) * 0.16 + mouseX * 0.14;
+      var sp = Math.min(1, (now - spinStart) / 1600);
+      var spinAngle = spinDir * Math.PI * 2 * ease(sp);
+      cloudAngle += 0.0035 + (spinAngle - spinPrev); spinPrev = spinAngle;
+      cloud.rotation.y = cloudAngle + mouseX * 0.1;
+      lettersGroup.rotation.y = Math.sin(idle * 0.35) * 0.14 + spinAngle;
       cloud.rotation.x = mouseY * 0.05;
       cloud.position.y = (window.innerWidth < 900 ? 1.5 : 0.55) + Math.sin(idle * 0.7) * 0.05;
       renderer.render(scene, camera);
