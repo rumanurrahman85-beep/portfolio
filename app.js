@@ -89,7 +89,7 @@
   var STOPS = [
     {
       id: "intro", years: "Hi", name: "Rumanur Rahman", stage: "Rumanur Rahman",
-      kicker: "Textile Engineer · Bangladesh → Germany", role: "Procurement · QA · Operations",
+      kicker: "Textile Engineer · BD → DE", role: "Procurement · QA · Operations",
       lead: "Fiber, fabric, future.",
       story: "I am Md Rumanur Rahman — a textile engineer with 3+ years across raw-material procurement, quality assurance, production processes and operational management. Below are the places I worked and studied, in order, from 2017 to what's next. Scroll — the scene rebuilds itself into my story.",
       theme: "dark", shape: "bust", hero: true,
@@ -322,7 +322,7 @@
   window.addEventListener("wheel", function (e) {
     if (openCaseId) return;
     var now = Date.now();
-    if (now - wheelLock < 1150 || Math.abs(e.deltaY) < 24) return;
+    if (now - wheelLock < 1700 || Math.abs(e.deltaY) < 24) return;
     wheelLock = now;
     goTo(current + (e.deltaY > 0 ? 1 : -1));
   }, { passive: true });

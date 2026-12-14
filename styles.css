@@ -214,3 +214,6 @@ body.no3d .stage-name{display:block}
   .emblem{display:none}
   .stats{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
 }
+
+[hidden]{display:none !important}
+.kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
