@@ -217,3 +217,6 @@ body.no3d .stage-name{display:block}
 
 [hidden]{display:none !important}
 .kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.emblem{height:auto;min-height:74px}
+.emblem img{display:block}

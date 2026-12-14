@@ -414,7 +414,7 @@
             z = -depth * 0.85 + rr(-0.04, 0.04); shadeArr[i] = psh * 0.55;
           } else {
             x = px + rr(-0.012, 0.012); y = py + rr(-0.012, 0.012);
-            z = depth + nose + rr(-0.03, 0.03); shadeArr[i] = psh;
+            z = depth + nose + rr(-0.03, 0.03); shadeArr[i] = Math.min(1.12, psh * 1.28);
           }
         } else if (name === "books") {
           if (t < 0.62) { /* woven cloth: warp + weft dot threads */
@@ -622,12 +622,12 @@
       });
     }
 
-    var accentOn = false, accentRGB = [1, 0.36, 0];
+    var accentOn = false, accentRGB = [1, 0.36, 0], colorFrom = 1e9;
     function setThemeColors(theme) {
       var neutral = theme === "dark" ? [0.93, 0.92, 0.89] : [0.1, 0.1, 0.1];
       var accent = accentRGB;
       for (var i = 0; i < N; i++) {
-        var c = (accentOn && i >= accentFrom) ? accent : neutral;
+        var c = (accentOn && i >= colorFrom) ? accent : neutral;
         var shade = shadeArr[i] * (0.82 + ((i * 37) % 100) / 100 * 0.18);
         colors[i * 3] = c[0] * shade; colors[i * 3 + 1] = c[1] * shade; colors[i * 3 + 2] = c[2] * shade;
       }
@@ -647,6 +647,7 @@
         accentOn = shape !== "bust";
         accentFrom = shape === "spools" ? Math.floor(N * 0.62) : ACCENT_FROM;
         accentRGB = shape === "spools" ? [0.92, 0.08, 0.12] : (shape === "blocks" ? [0.1, 0.72, 0.28] : [1, 0.36, 0]);
+        colorFrom = shape === "blocks" ? 0 : accentFrom;
         setThemeColors(theme);
         buildLetters(stage || "", theme);
       },
@@ -687,8 +688,7 @@
       var idle = (now - startTime) / 1000;
       var sp = Math.min(1, (now - spinStart) / 1600);
       var spinAngle = spinDir * Math.PI * 2 * ease(sp);
-      cloudAngle += 0.0035 + (spinAngle - spinPrev); spinPrev = spinAngle;
-      cloud.rotation.y = cloudAngle + mouseX * 0.1;
+      cloud.rotation.y = Math.sin(idle * 0.32) * 0.38 + spinAngle + mouseX * 0.1;
       lettersGroup.rotation.y = Math.sin(idle * 0.35) * 0.14 + spinAngle;
       cloud.rotation.x = mouseY * 0.05;
       cloud.position.y = (window.innerWidth < 900 ? 1.5 : 0.55) + Math.sin(idle * 0.7) * 0.05;
