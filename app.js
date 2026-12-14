@@ -201,7 +201,10 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "stop"; b.setAttribute("role", "tab");
     b.innerHTML = '<span class="stop-years"></span><span class="stop-name"></span>';
-    b.children[0].textContent = s.id === "intro" ? "Intro" : s.years;
+    var SHORT_YEARS = { intro: "Intro", degree: "2017–23", shetu: "2024–" };
+    b.children[0].innerHTML = '<span class="y-full"></span><span class="y-short"></span>';
+    b.children[0].children[0].textContent = s.id === "intro" ? "Intro" : s.years;
+    b.children[0].children[1].textContent = SHORT_YEARS[s.id] || s.years;
     b.children[1].textContent = s.name;
     b.addEventListener("click", function () { goTo(i); });
     els.timeline.appendChild(b);

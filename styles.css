@@ -308,3 +308,17 @@ body.no3d .stage-name{display:block}
   .stop .stop-years{font-size:10px}
   .emblem img{filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 }
+
+/* ---- v18 prepared: mobile timeline + emblem clipping fixes ---- */
+.y-short{display:none}
+@media (max-width:900px){
+  .y-full{display:none}
+  .y-short{display:inline}
+  .stop .stop-years{font-size:9.5px;letter-spacing:0}
+  .rail-right{overflow-x:hidden}
+  .emblem{width:auto;min-height:0}
+  .emblem svg{width:40px;height:40px}
+  .emblem img{width:auto !important;max-width:96px;max-height:54px;object-fit:contain}
+  .case-desc{display:none}
+  .cases li{margin-bottom:8px}
+}
